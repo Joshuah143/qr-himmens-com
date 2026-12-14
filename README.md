@@ -78,13 +78,18 @@ For each new release, review the changes, rebuild and copy `dist/SHA256SUMS.txt`
 
 The build produces `dist/` for static hosting and a matching assets-only Cloudflare Workers build in `.cloudflare/output/`. It includes a 404 page, security headers, immutable hashed assets, application icons, a social preview, a sitemap and crawler rules. There are no Worker scripts, bindings, domain mappings or credentials in the configuration.
 
-Use the [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/) with `cloudflare.config.ts`. The local packaging check uses `cf` 1.0.0-beta.28 and does not upload assets or provision resources.
+### Cloudflare Pages
 
-```sh
-npm run check:cloudflare
-```
+[Pages’ native GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/) builds this repository on every push. The production branch is `main`. Other branches get public preview URLs. The Cloudflare Pages check on each commit reports the result. There is no deployment token in GitHub Actions.
 
-For a future Workers release, verify the intended account and run `cf deploy` from the project root. Configure the custom domain separately. For Cloudflare Pages, use `npm run build` and publish `dist`. Keep host-side Web Analytics, script injection and email obfuscation disabled. The app does not require those features.
+- Project `qr-himmens-com`, build root at the repository root, output directory `dist`
+- Build command `npm test && test ! -e functions && test ! -e dist/_worker.js`
+- Set `NODE_VERSION=26.15.0` for production and previews.
+- Run `npm run test:browser` locally before publishing UI changes. Pages runs the Node suite and only publishes a successful build.
+
+Git uses SHA-1 object IDs for compatibility with the Pages checkout. The browser integrity attributes, release manifest and generator fingerprint all use SHA-256 independently of Git. Keep host-side analytics, script injection and email obfuscation disabled.
+
+To check the optional [Workers Static Assets](https://developers.cloudflare.com/cf/projects/) package locally, use `npm run check:cloudflare`. This checks `cloudflare.config.ts` without uploading or provisioning resources.
 
 ### Post-deployment SEO checklist
 

@@ -123,6 +123,7 @@ test('indexable static pages, useful metadata and comparable Pages and Workers b
   assert.equal(sitemap.match(/<loc>/g).length, 3)
   assert.match(await read('robots.txt'), /Allow: \/\nSitemap: https:\/\/qr\.himmens\.com\/sitemap.xml/)
   assert.match(await read('_headers'), /connect-src 'none'/)
+  assert.match(await read('_headers'), /Cache-Control: no-transform/)
   const png = await readFile('dist/preview.png')
   assert.equal(png.readUInt32BE(16), 1200)
   assert.equal(png.readUInt32BE(20), 630)

@@ -151,6 +151,8 @@ test('release checksums cover the complete build and match the integrity attribu
       const tag = html.split('\n').find(line => line.includes('./' + path))
       assert.ok(tag.includes('integrity="sha256-' + digest.toString('base64') + '"'))
       if (path.endsWith('.js')) {
+        // Keep the site independent of Rocket Loader on a proxied custom hostname.
+        assert.match(tag, /<script data-cfasync="false" defer [^>]*src=/)
         const hex = digest.toString('hex')
         assert.ok(html.includes('href="./SHA256SUMS.txt" title="Generator SHA-256: ' + hex + '"'))
         assert.ok(html.includes('<code>' + hex.slice(0, 12) + '</code>'))

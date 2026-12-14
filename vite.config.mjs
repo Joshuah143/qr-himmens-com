@@ -73,7 +73,7 @@ export default defineConfig({
       const script = await digest(html.match(/src="\.\/(assets\/[^"]+\.js)"/)[1])
       const style = await digest(html.match(/href="\.\/(assets\/[^"]+\.css)"/)[1])
       const template = html
-        .replace('<script type="module" crossorigin', `<script defer integrity="sha256-${script.toString('base64')}"`)
+        .replace('<script type="module" crossorigin', `<script data-cfasync="false" defer integrity="sha256-${script.toString('base64')}"`)
         .replace('rel="stylesheet" crossorigin', `rel="stylesheet" integrity="sha256-${style.toString('base64')}"`)
       const hash = script.toString('hex')
       const fingerprint = `<a href="./SHA256SUMS.txt" title="Generator SHA-256: ${hash}">Generator SHA-256 <code>${hash.slice(0, 12)}</code></a>`
